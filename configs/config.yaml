@@ -1,0 +1,32 @@
+# Default settings for the notebook and scripts/run_deep_dream.py.
+# Paths are relative to the project root.
+
+model:
+  name: vgg16
+  pretrained: true          # false = random weights (smoke tests only)
+
+image:
+  input_dir: data/input
+  max_size: 512             # longest side in pixels; lower it on slow CPUs (e.g. 384)
+
+deep_dream:
+  layer: features.28        # conv5_3. Also accepts names such as conv4_3
+  iterations: 40            # gradient-ascent steps per octave
+  learning_rate: 0.01       # step size applied to the normalised gradient
+  octaves: 3                # number of scales
+  octave_scale: 1.4         # size ratio between consecutive scales
+  jitter: 8                 # max random shift (pixels) per step
+  objective: mean           # mean | l2
+
+visualization:
+  feature_maps: 16          # channels shown per layer
+  feature_layers: [conv1_2, conv2_2, conv3_3, conv4_3, conv5_3]
+  channel_selection: top    # top | first
+  colormap: viridis
+  dpi: 150
+
+output:
+  dir: outputs
+  overwrite: false          # false = never overwrite (adds _001, _002, ...)
+
+seed: 42

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Your own input images (do not commit large or copyrighted files)
+data/input/*
+!data/input/.gitkeep
+
+# Generated outputs (keep folders; commit selected README figures manually with `git add -f`)
+outputs/**/*.png
+outputs/**/*.jpg
+!outputs/**/.gitkeep
+
+# Model weights cache
+*.pth
